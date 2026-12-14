@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clínica Dental Sonrisa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f2f8f7;--surface:#fff;--ink:#0d2b2e;--muted:#4b6a6c;--line:#cfe0df;--ctl:#5f8280;--accent:#09706b;--accent-ink:#fff;--soft:#d9efec;--warn:#b3261e;--hbg:rgba(242,248,247,.92);
+--h:"Bricolage Grotesque","Trebuchet MS",sans-serif;--b:"Figtree","Segoe UI",Arial,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1c1e;--surface:#12292c;--ink:#e6f3f2;--muted:#9bbab9;--line:#244246;--ctl:#6aa5a1;--accent:#4fd1c5;--accent-ink:#06201f;--soft:#163638;--warn:#ff8a80;--hbg:rgba(11,28,30,.92);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1c1e;--surface:#12292c;--ink:#e6f3f2;--muted:#9bbab9;--line:#244246;--ctl:#6aa5a1;--accent:#4fd1c5;--accent-ink:#06201f;--soft:#163638;--warn:#ff8a80;--hbg:rgba(11,28,30,.92);color-scheme:dark}
+:root[data-theme="hcd"]{--bg:#000;--surface:#000;--ink:#fff;--muted:#fff;--line:#fff;--ctl:#fff;--accent:#ffd400;--accent-ink:#000;--soft:#1c1c1c;--warn:#ff9e9e;--hbg:rgba(0,0,0,.97);color-scheme:dark}
+:root[data-theme="hcl"]{--bg:#fff;--surface:#fff;--ink:#000;--muted:#000;--line:#000;--ctl:#000;--accent:#00338d;--accent-ink:#fff;--soft:#e8e8e8;--warn:#8a0000;--hbg:rgba(255,255,255,.97);color-scheme:light}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 5rem);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 var(--b)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hbg);z-index:30}
+h1,h2,h3{font-family:var(--h);line-height:1.1;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.3rem,6vw,4rem)}h2{font-size:clamp(1.7rem,4vw,2.4rem)}h3{font-size:1.2rem}
+p{margin:0 0 1em;max-width:62ch}a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:var(--accent);color:var(--accent-ink);padding:12px 18px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{top:calc(env(safe-area-inset-top,0px) + 8px)}
+main:focus{outline:none}address{font-style:normal;margin:0 0 1em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--hbg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;min-height:64px}.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.btn svg{vertical-align:-3px;margin-right:6px}
+.logo{font:700 1.25rem var(--h);color:var(--ink);text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:22px;list-style:none;margin:0;padding:0}
+nav a{color:var(--ink);text-decoration:none;font-weight:500}nav a:hover{color:var(--accent)}
+#burger{display:none;min-height:44px;background:none;border:1px solid var(--ctl);color:var(--ink);border-radius:8px;padding:8px 12px;font:inherit}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:12px 20px;font:600 1rem var(--b);cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ctl)}
+.btn.sm{padding:6px 12px;font-size:.9rem}
+section{padding:64px 0}
+.hero{display:block;padding-top:56px}
+.hours{background:var(--soft);border-radius:14px;padding:14px 18px;display:inline-block;margin-top:8px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;border-top:1px solid var(--line)}
+.svc div{padding:22px 22px 22px 0;border-bottom:1px solid var(--line)}
+.svc p{color:var(--muted);margin:0}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.doc{display:flex;gap:14px;align-items:center}
+.av{width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:700 1.2rem var(--h);flex:none}
+.doc p{margin:0;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
+.cols{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:start}
+label,.lbl{display:block;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--ctl);border-radius:10px;padding:10px 12px}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:6px}
+.slot{min-height:44px;padding:8px 0;border-radius:8px;border:1.5px solid var(--ctl);background:var(--bg);color:var(--ink);font:500 .95rem var(--b);cursor:pointer}
+.slot[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.slot:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.err{color:var(--warn);font-weight:600;font-size:.92rem;min-height:1.2em;margin:6px 0 0}
+.ok{background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:16px}.chk input{width:auto;margin-top:5px}
+.cita{border-bottom:1px solid var(--line);padding:12px 0}.cita:last-child{border:0}
+.cita b{display:block}.cita span{color:var(--muted);font-size:.95rem}.cita .acts{margin-top:8px;display:flex;gap:8px}
+.empty{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:.95rem}
+.lnk{background:none;border:0;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer;padding:10px 0;margin-right:16px}.chk .lnk{padding:0;margin:0}
+#ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:16px;max-width:620px;margin:0 auto;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+#ck p{margin:0 0 12px;font-size:.95rem}#ck .acts{display:flex;gap:8px;flex-wrap:wrap}
+dialog{max-width:640px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:24px}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:10px;z-index:80;opacity:0;pointer-events:none;max-width:calc(100% - 32px)}#toast.show{opacity:1}
+@media (max-width:800px){.hero,.cols{grid-template-columns:1fr}.row{grid-template-columns:1fr}
+#burger{display:block}nav ul{display:none;position:absolute;left:0;right:0;top:100%;background:var(--surface);flex-direction:column;gap:0;padding:8px 20px;border-bottom:1px solid var(--line)}
+nav ul.open{display:flex}nav li{padding:10px 0}}
+/* ---- ajustes de accesibilidad ---- */
+dialog{max-height:calc(100dvh - 32px);overflow:auto}
+.opts{border:0;padding:0;margin:14px 0 0}.opts legend{font-weight:600;padding:0}
+dialog .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.langsel{width:auto;min-height:44px;padding:8px 12px;font-size:.95rem}:lang(zh) body{line-height:1.75}
+.steps{max-width:62ch;margin:0 0 1.2em;padding-left:1.3em}.small{font-size:.9rem;color:var(--muted);margin-top:18px}
+#ck{max-height:60vh;overflow:auto}
+:root[data-font="1"]{--h:Verdana,Tahoma,Arial,sans-serif;--b:Verdana,Tahoma,Arial,sans-serif}
+:root[data-font="1"] body{letter-spacing:.03em;word-spacing:.08em}:root[data-font="1"] h1,:root[data-font="1"] h2,:root[data-font="1"] h3{letter-spacing:.02em;line-height:1.25}
+:root[data-sp="1"] body{line-height:1.9;letter-spacing:.12em;word-spacing:.16em}:root[data-sp="1"] p{margin-bottom:2em}:root[data-sp="1"] h1,:root[data-sp="1"] h2,:root[data-sp="1"] h3{line-height:1.35}
+:root[data-big="1"] .btn,:root[data-big="1"] .slot,:root[data-big="1"] input:not([type=checkbox]),:root[data-big="1"] select,:root[data-big="1"] #burger{min-height:54px}
+:root[data-big="1"] .btn{padding-block:14px}:root[data-big="1"] .slots{gap:12px}:root[data-big="1"] nav a{display:inline-block;padding:14px 6px}
+:root[data-big="1"] input[type=checkbox]{width:30px;height:30px;margin-top:2px}:root[data-big="1"] .lnk{padding:14px 0}:root[data-big="1"] .chk .lnk{padding:6px 0}
+:root[data-foc="1"] a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+:root[data-foc="1"] :focus-visible{outline:4px solid #ffbf00;outline-offset:3px;box-shadow:0 0 0 7px #000}
+:root[data-cur="1"],:root[data-cur="1"] *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2740%27%20height%3D%2740%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M4%202l15%2011-6.5%201.2L16%2021l-3%201-3.4-6.6L5%2019z%27%20fill%3D%27black%27%20stroke%3D%27white%27%20stroke-width%3D%271.6%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 4 2,auto!important}
+:root[data-mo="1"],:root[data-mo="1"] *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+:root[data-theme^="hc"] .panel,:root[data-theme^="hc"] dialog{border-width:2px}:root[data-theme^="hc"] .hours,:root[data-theme^="hc"] .ok{border:2px solid var(--ink)}
+:root[data-fs="2"] header,:root[data-fs="3"] header{position:static}
+.video{max-width:860px}
+details.vsum{margin-top:12px;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 16px}
+details.vsum summary{font-weight:600;cursor:pointer;padding:8px 0}details.vsum ol{padding-left:1.3em;margin:0 0 6px}
+/* ---- vídeo animado de la clínica ---- */
+.vstage{aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:var(--soft)}
+.vstage svg{display:block;width:100%;height:100%}
+.sc{display:none}.sc.on{display:block}
+.mv{transform-box:fill-box;transform-origin:center}
+.on .bob{animation:vbob 1.6s ease-in-out infinite}.on .pop{animation:vpop .6s both}.on .lens{animation:vlens 3.5s ease-in-out infinite}
+.on .fd{animation:vfade 1s forwards}.on .wig{animation:vwig .35s ease-in-out infinite}.on .scan{animation:vscan 2.6s ease-in-out infinite alternate}
+.on .drop{animation:vdrop .9s linear infinite}
+.vpaused *{animation-play-state:paused!important}
+@keyframes vbob{50%{transform:translateY(-8px)}}@keyframes vpop{from{transform:scale(0);opacity:0}}
+@keyframes vlens{0%,100%{transform:translate(-45px,0)}50%{transform:translate(45px,14px)}}
+@keyframes vfade{to{opacity:0;transform:scale(.3)}}@keyframes vwig{50%{transform:rotate(-5deg)}}
+@keyframes vscan{from{transform:translateY(0)}to{transform:translateY(230px)}}@keyframes vdrop{from{transform:translateY(0);opacity:1}to{transform:translateY(40px);opacity:0}}
+.on .brush{animation:vbrush .6s ease-in-out infinite alternate}.on .ring{animation:vring 7s linear forwards}.on .floss{animation:vfloss .9s ease-in-out infinite alternate}.on .wave{animation:vwave 1.6s linear infinite}.on .bub{animation:vfloat 2.4s ease-in infinite}
+@keyframes vbrush{from{transform:translateX(-36px)}to{transform:translateX(36px)}}@keyframes vring{from{stroke-dashoffset:214}to{stroke-dashoffset:0}}@keyframes vfloss{from{transform:translateY(-55px)}to{transform:translateY(55px)}}@keyframes vwave{to{transform:translateX(-80px)}}@keyframes vfloat{from{transform:translateY(0);opacity:1}to{transform:translateY(-90px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.on .brush,.on .ring,.on .floss,.on .wave,.on .bub{animation:none}}
+:root[data-mo="1"] .on .brush,:root[data-mo="1"] .on .ring,:root[data-mo="1"] .on .floss,:root[data-mo="1"] .on .wave,:root[data-mo="1"] .on .bub{animation:none!important}
+.vctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.vprog{height:8px;border-radius:99px;background:var(--line);margin-top:12px;overflow:hidden}.vprog i{display:block;height:100%;width:0;background:var(--accent)}
+#vlbl{font-weight:600;margin:12px 0 4px}#vcap{margin:0;min-height:3.4em}
+@media (prefers-reduced-motion:reduce){.on .bob,.on .pop,.on .lens,.on .fd,.on .wig,.on .scan,.on .drop{animation:none}}
+:root[data-mo="1"] .on .bob,:root[data-mo="1"] .on .pop,:root[data-mo="1"] .on .lens,:root[data-mo="1"] .on .fd,:root[data-mo="1"] .on .wig,:root[data-mo="1"] .on .scan,:root[data-mo="1"] .on .drop{animation:none!important}
+@media (forced-colors:active){.slot[aria-pressed="true"]{outline:3px solid Highlight}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-t>Saltar al contenido</a>
+<div id="ck" role="region" aria-label="Aviso de cookies" data-ta="aria-label" hidden>
+<p data-t>Usamos solo cookies técnicas para que la web funcione. Las de análisis y marketing no se activan sin tu permiso.</p>
+<div class="acts"><button class="btn sm" data-ck="all" data-t>Aceptar todas</button><button class="btn sm alt" data-ck="tech" data-t>Solo técnicas</button></div></div>
+<header><div class="wrap bar">
+<a class="logo" href="#inicio" data-t>Clínica Dental Sonrisa</a>
+<div class="tools"><nav aria-label="Principal" data-ta="aria-label"><button id="burger" aria-expanded="false" aria-controls="menu" data-t>Menú</button>
+<ul id="menu"><li><a href="#servicios" data-t>Servicios</a></li><li><a href="#videoclinica" data-t>Vídeo</a></li><li><a href="#equipo" data-t>Equipo</a></li><li><a href="#cita" data-t>Pedir cita</a></li><li><a href="#contacto" data-t>Contacto</a></li></ul></nav>
+<select id="lang" class="langsel" aria-label="Idioma / Language / 语言"><option value="es" lang="es">Español</option><option value="en" lang="en">English</option><option value="zh" lang="zh-CN">中文</option></select>
+<button id="a11yBtn" class="btn alt sm" type="button" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4.5" r="2.2"/><path d="M4 8.5h16v2.2h-6.2v3.1l2.6 6.7h-2.4L12 15.1 10 20.5H7.6l2.6-6.7v-3.1H4z"/></svg><span data-t>Accesibilidad</span></button></div>
+</div></header>
+<main id="main" tabindex="-1">
+<section id="inicio" class="wrap hero" aria-labelledby="h1">
+<div>
+<h1 id="h1" data-t>Cuidamos tu sonrisa sin prisas ni esperas</h1>
+<p data-t>Tres odontólogos, seis gabinetes y sala de imagen propia. Pide, cambia o anula tu cita en menos de un minuto, desde el móvil.</p>
+<a class="btn" href="#cita" data-t>Pedir cita</a> <a class="btn alt" href="#servicios" data-t>Ver servicios</a>
+<div class="hours" data-th="hours"><b>Horario:</b> lunes a viernes, de 9:00 a 20:00</div>
+</div>
+</section>
+
+<section id="servicios" aria-labelledby="hS"><div class="wrap">
+<h2 id="hS" data-t>Qué hacemos en la clínica</h2>
+<div class="svc" role="list">
+<div role="listitem"><h3 data-t>Revisión y limpieza</h3><p data-t>Chequeo completo y limpieza profesional. Recomendamos una revisión cada seis meses.</p></div>
+<div role="listitem"><h3 data-t>Empastes y endodoncia</h3><p data-t>Tratamos caries y dolor dental con anestesia local y técnicas poco invasivas.</p></div>
+<div role="listitem"><h3 data-t>Ortodoncia</h3><p data-t>Brackets y alineadores transparentes, con seguimiento mensual.</p></div>
+<div role="listitem"><h3 data-t>Prótesis y coronas</h3><p data-t>Escaneo intraoral digital y trabajo con laboratorios de prótesis de confianza.</p></div>
+<div role="listitem"><h3 data-t>Radiografía y modelado 3D</h3><p data-t>Sala de imagen en la propia clínica, sin desplazamientos.</p></div>
+<div role="listitem"><h3 data-t>Odontología infantil</h3><p data-t>Primeras visitas tranquilas, pensadas para que los peques pierdan el miedo.</p></div>
+</div></div></section>
+
+<section id="videoclinica" aria-labelledby="hVC"><div class="wrap video">
+<h2 id="hVC" data-t>Cuida tu sonrisa en casa</h2>
+<p data-t>Vídeo animado hecho para esta web con cinco hábitos sencillos que cuidan tus dientes entre visita y visita.</p>
+<div role="group" aria-label="Vídeo animado: cuida tu sonrisa en casa" data-ta="aria-label">
+<div class="vstage"><svg id="vsvg" viewBox="0 0 640 360" aria-hidden="true" focusable="false">
+<defs><path id="tp" d="M0-40C-18-48-34-36-32-14-30 8-24 40-14 40-6 40-6 14 0 14 6 14 6 40 14 40 24 40 30 8 32-14 34-36 18-48 0-40Z"/><clipPath id="cg"><path d="M250 80H390L376 300Q375 314 361 314H279Q265 314 264 300Z"/></clipPath></defs>
+<g class="sc on">
+<use href="#tp" fill="#fff" stroke="var(--accent)" stroke-width="1.6" transform="translate(320 205) scale(2.8)"/>
+<g transform="translate(320 120)"><g class="mv brush"><g transform="rotate(-20)"><rect x="36" y="-9" width="210" height="18" rx="9" fill="var(--ink)"/><rect x="-44" y="-14" width="84" height="28" rx="10" fill="var(--accent)"/><path d="M-34 14v16M-20 14v16M-6 14v16M8 14v16M22 14v16M34 14v16" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/></g></g></g>
+<circle class="mv pop" style="animation-delay:.5s" cx="248" cy="160" r="9" fill="#fff" stroke="var(--accent)" stroke-width="2"/><circle class="mv pop" style="animation-delay:1.3s" cx="398" cy="180" r="7" fill="#fff" stroke="var(--accent)" stroke-width="2"/><circle class="mv pop" style="animation-delay:2.1s" cx="262" cy="255" r="11" fill="#fff" stroke="var(--accent)" stroke-width="2"/><circle class="mv pop" style="animation-delay:2.9s" cx="386" cy="262" r="8" fill="#fff" stroke="var(--accent)" stroke-width="2"/>
+<circle cx="92" cy="84" r="34" fill="none" stroke="var(--line)" stroke-width="9"/><circle class="ring" cx="92" cy="84" r="34" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="214" transform="rotate(-90 92 84)"/><path d="M92 84V66M92 84l12 8" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+<path class="mv pop" style="animation-delay:5s" transform="translate(210 110) scale(1.4)" d="M0-14L4-4 14 0 4 4 0 14-4 4-14 0-4-4Z" fill="var(--accent)"/><path class="mv pop" style="animation-delay:5.6s" transform="translate(440 300) scale(1.4)" d="M0-14L4-4 14 0 4 4 0 14-4 4-14 0-4-4Z" fill="var(--accent)"/>
+</g>
+<g class="sc">
+<use href="#tp" fill="#fff" stroke="var(--accent)" stroke-width="1.6" transform="translate(250 195) scale(2.2)"/><use href="#tp" fill="#fff" stroke="var(--accent)" stroke-width="1.6" transform="translate(390 195) scale(2.2)"/>
+<circle class="mv fd" style="animation-delay:.8s" cx="322" cy="178" r="7" fill="#a9823f"/><circle class="mv fd" style="animation-delay:1.8s" cx="317" cy="225" r="7" fill="#a9823f"/><circle class="mv fd" style="animation-delay:2.8s" cx="323" cy="255" r="7" fill="#a9823f"/>
+<g class="mv floss"><path d="M150 215L300 205Q320 238 340 205L490 215" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="150" cy="215" r="20" fill="#f2c9a5"/><circle cx="490" cy="215" r="20" fill="#f2c9a5"/></g>
+<path class="mv pop" style="animation-delay:4.2s" transform="translate(250 90) scale(1.4)" d="M0-14L4-4 14 0 4 4 0 14-4 4-14 0-4-4Z" fill="var(--accent)"/><path class="mv pop" style="animation-delay:4.9s" transform="translate(395 300) scale(1.4)" d="M0-14L4-4 14 0 4 4 0 14-4 4-14 0-4-4Z" fill="var(--accent)"/>
+</g>
+<g class="sc">
+<use href="#tp" fill="#fff" stroke="var(--accent)" stroke-width="1.6" transform="translate(140 205) scale(1.7)"/><use href="#tp" fill="#fff" stroke="var(--accent)" stroke-width="1.6" transform="translate(500 205) scale(1.7)"/>
+<path d="M250 80H390L376 300Q375 314 361 314H279Q265 314 264 300Z" fill="var(--surface)"/>
+<g clip-path="url(#cg)"><g class="wave"><path d="M200 170q20-16 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0V330H200Z" fill="var(--accent)" opacity=".5"/></g><circle class="bub" cx="290" cy="285" r="5" fill="#fff" opacity=".85"/><circle class="bub" style="animation-delay:.6s" cx="320" cy="285" r="7" fill="#fff" opacity=".85"/><circle class="bub" style="animation-delay:1.2s" cx="350" cy="285" r="5" fill="#fff" opacity=".85"/><circle class="bub" style="animation-delay:1.8s" cx="305" cy="285" r="4" fill="#fff" opacity=".85"/><circle class="bub" style="animation-delay:.3s" cx="340" cy="285" r="6" fill="#fff" opacity=".85"/></g>
+<path d="M250 80H390L376 300Q375 314 361 314H279Q265 314 264 300Z" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>
+<path class="mv pop" style="animation-delay:3s" transform="translate(500 105) scale(1.4)" d="M0-14L4-4 14 0 4 4 0 14-4 4-14 0-4-4Z" fill="var(--accent)"/><path class="mv pop" style="animation-delay:3.8s" transform="translate(140 300) scale(1.4)" d="M0-14L4-4 14 0 4 4 0 14-4 4-14 0-4-4Z" fill="var(--accent)"/><path class="mv pop" style="animation-delay:4.6s" transform="translate(560 250) scale(1.4)" d="M0-14L4-4 14 0 4 4 0 14-4 4-14 0-4-4Z" fill="var(--accent)"/>
+</g>
+<g class="sc">
+<g transform="translate(170 185)"><ellipse rx="42" ry="28" fill="#e0568f"/><path d="M-42 0L-80-26V26ZM42 0L80-26V26Z" fill="#e0568f"/><path d="M-14-27Q-24 0-14 27M10-27Q0 0 10 27" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/><g class="mv pop" style="animation-delay:1s"><circle r="72" fill="none" stroke="var(--warn)" stroke-width="11"/><path d="M-51-51L51 51" stroke="var(--warn)" stroke-width="11" stroke-linecap="round"/></g></g>
+<use href="#tp" fill="#fff" stroke="var(--accent)" stroke-width="1.6" transform="translate(320 215) scale(1.5)"/>
+<g transform="translate(470 195)"><g class="mv bob"><circle cx="-17" r="40" fill="#d64541"/><circle cx="17" r="40" fill="#d64541"/><path d="M-40-14Q-36-30-22-34" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".5"/><path d="M0-30Q0-48 12-58" fill="none" stroke="#6b4a2b" stroke-width="6" stroke-linecap="round"/><path d="M4-42Q26-64 46-48Q26-30 4-42Z" fill="#3f9e5a"/></g></g>
+<g class="mv pop" style="animation-delay:1.8s"><circle cx="545" cy="100" r="30" fill="var(--accent)"/><path d="M531 100l10 10 20-24" fill="none" stroke="var(--accent-ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path class="mv pop" style="animation-delay:3.2s" transform="translate(320 120) scale(1.4)" d="M0-14L4-4 14 0 4 4 0 14-4 4-14 0-4-4Z" fill="var(--accent)"/><path class="mv pop" style="animation-delay:4s" transform="translate(400 300) scale(1.4)" d="M0-14L4-4 14 0 4 4 0 14-4 4-14 0-4-4Z" fill="var(--accent)"/>
+</g>
+<g class="sc">
+<rect x="130" y="75" width="190" height="220" rx="16" fill="var(--surface)" stroke="var(--ink)" stroke-width="4"/><path d="M130 91a16 16 0 0 1 16-16H304a16 16 0 0 1 16 16V125H130Z" fill="var(--accent)"/><rect x="168" y="58" width="12" height="36" rx="6" fill="var(--ink)"/><rect x="270" y="58" width="12" height="36" rx="6" fill="var(--ink)"/>
+<text x="225" y="248" text-anchor="middle" fill="var(--ink)" style="font:700 96px var(--h)">6</text>
+<path class="mv pop" style="animation-delay:.8s" d="M340 190H388M370 172L390 190 370 208" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="mv bob"><use href="#tp" fill="#fff" stroke="var(--accent)" stroke-width="1.6" transform="translate(490 195) scale(2.2)"/></g>
+<g class="mv pop" style="animation-delay:1.6s"><circle cx="545" cy="78" r="28" fill="var(--accent)"/><path d="M532 78l9 9 18-22" fill="none" stroke="var(--accent-ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path class="mv pop" style="animation-delay:2.6s" transform="translate(420 90) scale(1.4)" d="M0-14L4-4 14 0 4 4 0 14-4 4-14 0-4-4Z" fill="var(--accent)"/><path class="mv pop" style="animation-delay:3.4s" transform="translate(590 215) scale(1.4)" d="M0-14L4-4 14 0 4 4 0 14-4 4-14 0-4-4Z" fill="var(--accent)"/><path class="mv pop" style="animation-delay:4.2s" transform="translate(440 315) scale(1.4)" d="M0-14L4-4 14 0 4 4 0 14-4 4-14 0-4-4Z" fill="var(--accent)"/>
+</g>
+</svg></div>
+<div class="vprog" aria-hidden="true"><i id="vbar"></i></div>
+<p id="vlbl"></p><p id="vcap" role="status"></p>
+<div class="vctl"><button type="button" class="btn" id="vplay"></button><button type="button" class="btn alt" id="vprev" data-t>Anterior</button><button type="button" class="btn alt" id="vnext" data-t>Siguiente</button><button type="button" class="btn alt" id="vvoice"></button></div>
+</div>
+<details class="vsum"><summary data-t>Descripción en texto del vídeo</summary><ol id="vtr"></ol></details>
+<p class="small" data-t>Animación ilustrativa creada para esta web. No es una grabación real de la clínica, cuyos datos son ficticios.</p>
+</div></section>
+
+<section id="equipo" aria-labelledby="hE"><div class="wrap">
+<h2 id="hE" data-t>El equipo</h2>
+<div class="team" role="list">
+<div class="doc panel" role="listitem"><div class="av" aria-hidden="true">LP</div><div><h3 data-t>Dra. Laura Pérez</h3><p data-t>Odontología general y estética</p></div></div>
+<div class="doc panel" role="listitem"><div class="av" aria-hidden="true">CR</div><div><h3 data-t>Dr. Carlos Ruiz</h3><p data-t>Ortodoncia</p></div></div>
+<div class="doc panel" role="listitem"><div class="av" aria-hidden="true">MS</div><div><h3 data-t>Dra. Marta Sanz</h3><p data-t>Endodoncia y prótesis</p></div></div>
+</div></div></section>
+
+<section id="cita" aria-labelledby="hCita"><div class="wrap">
+<h2 id="hCita" data-t>Pide tu cita</h2>
+<p data-t>Elige tratamiento, profesional, día y hora. Te pedimos solo lo necesario: nombre y teléfono. Todos los campos son obligatorios.</p>
+<ol class="steps"><li data-t>Elige el tratamiento y el profesional.</li><li data-t>Elige el día.</li><li data-t>Elige una hora libre.</li><li data-t>Escribe tu nombre y tu teléfono y confirma.</li></ol>
+<div class="cols">
+<form class="panel" id="fCita" aria-labelledby="hCita" novalidate>
+<label for="svc" data-t>Tratamiento</label>
+<select id="svc"><option value="Revisión y limpieza" data-t>Revisión y limpieza</option><option value="Empaste o endodoncia" data-t>Empaste o endodoncia</option><option value="Ortodoncia" data-t>Ortodoncia</option><option value="Prótesis o corona" data-t>Prótesis o corona</option><option value="Radiografía o escaneo 3D" data-t>Radiografía o escaneo 3D</option><option value="Odontología infantil" data-t>Odontología infantil</option></select>
+<div class="row"><div><label for="doc" data-t>Profesional</label>
+<select id="doc"><option value="Dra. Laura Pérez" data-t>Dra. Laura Pérez</option><option value="Dr. Carlos Ruiz" data-t>Dr. Carlos Ruiz</option><option value="Dra. Marta Sanz" data-t>Dra. Marta Sanz</option></select></div>
+<div><label for="fecha" data-t>Día</label><input type="date" id="fecha" aria-required="true" aria-describedby="eFecha"></div></div>
+<p class="err" id="eFecha" aria-live="polite"></p>
+<span class="lbl" id="lh" data-t>Hora</span>
+<div class="slots" id="slots" role="group" aria-labelledby="lh" aria-describedby="eHora"></div>
+<p class="err" id="eHora" aria-live="polite"></p>
+<div class="row"><div><label for="nom" data-t>Nombre y apellidos</label><input id="nom" autocomplete="name" aria-required="true" aria-describedby="eNom"><p class="err" id="eNom"></p></div>
+<div><label for="tel" data-t>Teléfono móvil (9 cifras)</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 123 456" aria-required="true" aria-describedby="eTel"><p class="err" id="eTel"></p></div></div>
+<label for="aviso" data-t>Cómo prefieres el recordatorio</label>
+<select id="aviso"><option value="sms" data-t>Mensaje de texto (SMS)</option><option value="llamada" data-t>Llamada de teléfono</option></select>
+<label class="chk" for="ok1"><input type="checkbox" id="ok1" aria-required="true" aria-describedby="eOk"><span data-th="consent">He leído la <button type="button" class="lnk" data-legal>política de privacidad</button> y acepto que usen mis datos para gestionar la cita.</span></label>
+<p class="err" id="eOk"></p>
+<button class="btn" type="submit" id="bSend">Confirmar cita</button>
+<button class="btn alt" type="button" id="bCancelEdit" hidden data-t>Cancelar el cambio</button>
+<div class="ok" id="okCita" hidden tabindex="-1"></div>
+</form>
+<aside class="panel" aria-labelledby="hLista"><h3 id="hLista" tabindex="-1" data-t>Tus citas en este dispositivo</h3><div id="lista"></div></aside>
+</div></div></section>
+
+<section id="contacto" aria-labelledby="hK"><div class="wrap cols">
+<div><h2 id="hK" data-t>Contacto</h2>
+<address data-th="addr">Calle Ejemplo 12, planta baja, Madrid<br>Teléfono: <a href="tel:+34910000000">910 000 000</a><br>Correo: <a href="mailto:hola@clinicasonrisa.example">hola@clinicasonrisa.example</a></address>
+<p data-t>Lunes a viernes, de 9:00 a 20:00. Fines de semana cerrado. Para urgencias dentales fuera de horario, llama al 112.</p>
+<p data-t>¿Te resulta difícil llamar por teléfono? Puedes pedir, cambiar o anular tu cita en esta web, o escribirnos por correo.</p></div>
+<form class="panel" id="fMsg" aria-label="Enviar un mensaje a la clínica" data-ta="aria-label" novalidate>
+<label for="mn" data-t>Nombre</label><input id="mn" autocomplete="name" aria-required="true" aria-describedby="eMn"><p class="err" id="eMn"></p>
+<label for="me" data-t>Correo electrónico</label><input id="me" type="email" autocomplete="email" aria-required="true" aria-describedby="eMe"><p class="err" id="eMe"></p>
+<label for="mm" data-t>Mensaje</label><textarea id="mm" aria-required="true" aria-describedby="eMm"></textarea><p class="err" id="eMm"></p>
+<p style="font-size:.9rem;color:var(--muted)" data-t>Todos los campos son obligatorios. No escribas datos de salud en este formulario. Si tienes dudas clínicas, te las respondemos por teléfono o en consulta.</p>
+<button class="btn" type="submit" data-t>Enviar mensaje</button>
+<div class="ok" id="okMsg" hidden tabindex="-1"></div>
+</form></div></section>
+</main>
+
+<footer><div class="wrap">
+<p><button type="button" class="lnk" data-legal data-t>Aviso legal y privacidad</button><button type="button" class="lnk" id="a11yOpen2" data-t>Ajustes de accesibilidad</button><button type="button" class="lnk" id="ckOpen" data-t>Configurar cookies</button></p>
+<p data-t>Clínica Dental Sonrisa. Proyecto de clase de 2.º SMR (Aplicaciones Web). Todos los datos de la clínica son ficticios. Las citas y mensajes se guardan solo en tu navegador.</p>
+</div></footer>
+
+
+<dialog id="legal" aria-labelledby="legalT"><h2 id="legalT" tabindex="-1" data-t>Aviso legal y privacidad</h2>
+<p data-th="lg1"><b>Titular:</b> Clínica Dental Sonrisa S.L. (datos ficticios de ejemplo). CIF B-00000000. Calle Ejemplo 12, Madrid. Contacto: hola@clinicasonrisa.example (LSSI, art. 10).</p>
+<p data-th="lg2"><b>Datos que recogemos:</b> nombre, teléfono y hora de la cita, para gestionar tu reserva y enviarte un recordatorio genérico. No pedimos datos de salud en la web ni en la app de citas.</p>
+<p data-th="lg3"><b>Derechos:</b> puedes acceder, rectificar, suprimir u oponerte escribiendo al correo de contacto (RGPD y LOPDGDD). Las historias clínicas se conservan como mínimo cinco años desde el alta (Ley 41/2002).</p>
+<p data-th="lg4"><b>Cookies:</b> solo técnicas por defecto. Guardamos tu elección en tu navegador.</p>
+<button class="btn" id="legalClose" data-t>Cerrar</button></dialog>
+<dialog id="a11y" aria-labelledby="a11yT"><h2 id="a11yT" tabindex="-1" data-t>Ajustes de accesibilidad</h2>
+<p data-t>Elige cómo quieres ver y usar la web. Los cambios se aplican al momento y se guardan en este dispositivo.</p>
+<label for="oFs" data-t>Tamaño del texto</label>
+<select id="oFs"><option value="0" data-t>Normal</option><option value="1" data-t>Grande</option><option value="2" data-t>Muy grande</option><option value="3" data-t>Enorme</option></select>
+<label for="oCol" data-t>Colores</label>
+<select id="oCol"><option value="" data-t>Automático (según tu dispositivo)</option><option value="light" data-t>Claro</option><option value="dark" data-t>Oscuro</option><option value="hcd" data-t>Alto contraste: fondo negro y letras amarillas</option><option value="hcl" data-t>Alto contraste: fondo blanco y letras negras</option></select>
+<fieldset class="opts"><legend data-t>Lectura y manejo</legend>
+<label class="chk" for="oFont"><input type="checkbox" id="oFont"><span data-t>Letra fácil de leer (útil con dislexia)</span></label>
+<label class="chk" for="oSp"><input type="checkbox" id="oSp"><span data-t>Más espacio entre líneas, palabras y letras</span></label>
+<label class="chk" for="oBig"><input type="checkbox" id="oBig"><span data-t>Botones y campos más grandes</span></label>
+<label class="chk" for="oFoc"><input type="checkbox" id="oFoc"><span data-t>Marcar mejor los enlaces y el elemento activo</span></label>
+<label class="chk" for="oCur"><input type="checkbox" id="oCur"><span data-t>Cursor del ratón grande</span></label>
+<label class="chk" for="oMo"><input type="checkbox" id="oMo"><span data-t>Sin animaciones ni desplazamiento suave</span></label>
+</fieldset>
+<div class="acts"><button class="btn alt sm" type="button" id="oSpeak" data-t>Escuchar la página</button><button class="btn alt sm" type="button" id="oStop" data-t>Parar la lectura</button></div>
+<div class="acts"><button class="btn" type="button" id="oClose" data-t>Cerrar</button><button class="btn alt" type="button" id="oReset" data-t>Restablecer</button></div>
+<p class="small" data-t>Esta web está pensada para cumplir las pautas WCAG 2.2 (nivel AA) y se puede usar solo con teclado o con lector de pantalla. Si encuentras alguna barrera, escríbenos a hola@clinicasonrisa.example y la corregimos.</p>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="sr" class="sr" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var LOC={es:"es-ES",en:"en-GB",zh:"zh-CN"},HL={es:"es",en:"en",zh:"zh-CN"},lang=store.get("cds_lang",null);
+if(!LOC[lang]){var nl=((navigator.language||"es")+"").slice(0,2).toLowerCase();lang=LOC[nl]?nl:"es"}
+var D={"en":{"Saltar al contenido":"Skip to content","Aviso de cookies":"Cookie notice","Usamos solo cookies técnicas para que la web funcione. Las de análisis y marketing no se activan sin tu permiso.":"We only use technical cookies so the website works. Analytics and marketing cookies are not turned on without your permission.","Aceptar todas":"Accept all","Solo técnicas":"Technical only","Clínica Dental Sonrisa":"Sonrisa Dental Clinic","Principal":"Main","Menú":"Menu","Servicios":"Services","Equipo":"Team","Pedir cita":"Book an appointment","Contacto":"Contact","Accesibilidad":"Accessibility","Cuidamos tu sonrisa sin prisas ni esperas":"We look after your smile, with no rush and no waiting","Tres odontólogos, seis gabinetes y sala de imagen propia. Pide, cambia o anula tu cita en menos de un minuto, desde el móvil.":"Three dentists, six treatment rooms and our own imaging room. Book, change or cancel your appointment in under a minute, from your phone.","Ver servicios":"See services","Primer hueco libre":"First available slot","Reservar este hueco":"Book this slot","Qué hacemos en la clínica":"What we do at the clinic","Revisión y limpieza":"Check-up and cleaning","Chequeo completo y limpieza profesional. Recomendamos una revisión cada seis meses.":"A full check-up and a professional cleaning. We recommend a check-up every six months.","Empastes y endodoncia":"Fillings and root canal treatment","Tratamos caries y dolor dental con anestesia local y técnicas poco invasivas.":"We treat cavities and toothache with local anaesthetic and minimally invasive techniques.","Ortodoncia":"Orthodontics","Brackets y alineadores transparentes, con seguimiento mensual.":"Braces and clear aligners, with monthly follow-up.","Prótesis y coronas":"Prosthetics and crowns","Escaneo intraoral digital y trabajo con laboratorios de prótesis de confianza.":"Digital intraoral scanning, working with trusted dental laboratories.","Radiografía y modelado 3D":"X-rays and 3D modelling","Sala de imagen en la propia clínica, sin desplazamientos.":"Imaging room inside the clinic, so there is no need to travel elsewhere.","Odontología infantil":"Children's dentistry","Primeras visitas tranquilas, pensadas para que los peques pierdan el miedo.":"Calm first visits, designed to help little ones lose their fear.","El equipo":"The team","Dra. Laura Pérez":"Dr. Laura Pérez","Dr. Carlos Ruiz":"Dr. Carlos Ruiz","Dra. Marta Sanz":"Dr. Marta Sanz","Odontología general y estética":"General and aesthetic dentistry","Endodoncia y prótesis":"Endodontics and prosthetics","Pide tu cita":"Book your appointment","Elige tratamiento, profesional, día y hora. Te pedimos solo lo necesario: nombre y teléfono. Todos los campos son obligatorios.":"Choose a treatment, a dentist, a day and a time. We only ask for what we need: your name and phone number. All fields are required.","Elige el tratamiento y el profesional.":"Choose the treatment and the dentist.","Elige el día.":"Choose the day.","Elige una hora libre.":"Choose an available time.","Escribe tu nombre y tu teléfono y confirma.":"Enter your name and phone number, then confirm.","Tratamiento":"Treatment","Empaste o endodoncia":"Filling or root canal","Prótesis o corona":"Prosthetic or crown","Radiografía o escaneo 3D":"X-ray or 3D scan","Profesional":"Dentist","Día":"Day","Hora":"Time","Nombre y apellidos":"Full name","Teléfono móvil (9 cifras)":"Mobile phone (9 digits)","Cómo prefieres el recordatorio":"How would you like to be reminded?","Mensaje de texto (SMS)":"Text message (SMS)","Llamada de teléfono":"Phone call","Confirmar cita":"Confirm appointment","Cancelar el cambio":"Cancel the change","Tus citas en este dispositivo":"Your appointments on this device","Lunes a viernes, de 9:00 a 20:00. Fines de semana cerrado. Para urgencias dentales fuera de horario, llama al 112.":"Monday to Friday, 9:00 to 20:00. Closed at weekends. For dental emergencies outside opening hours, call 112.","¿Te resulta difícil llamar por teléfono? Puedes pedir, cambiar o anular tu cita en esta web, o escribirnos por correo.":"Is it hard for you to make phone calls? You can book, change or cancel your appointment on this website, or write to us by email.","Enviar un mensaje a la clínica":"Send a message to the clinic","Nombre":"Name","Correo electrónico":"Email","Mensaje":"Message","Todos los campos son obligatorios. No escribas datos de salud en este formulario. Si tienes dudas clínicas, te las respondemos por teléfono o en consulta.":"All fields are required. Please do not write health information in this form. If you have clinical questions, we will answer them by phone or at your appointment.","Enviar mensaje":"Send message","Aviso legal y privacidad":"Legal notice and privacy","Ajustes de accesibilidad":"Accessibility settings","Configurar cookies":"Cookie settings","Clínica Dental Sonrisa. Proyecto de clase de 2.º SMR (Aplicaciones Web). Todos los datos de la clínica son ficticios. Las citas y mensajes se guardan solo en tu navegador.":"Sonrisa Dental Clinic. Class project for 2nd-year SMR (Web Applications). All clinic data is fictional. Appointments and messages are stored only in your browser.","Cerrar":"Close","Elige cómo quieres ver y usar la web. Los cambios se aplican al momento y se guardan en este dispositivo.":"Choose how you want to see and use the website. Changes apply immediately and are saved on this device.","Tamaño del texto":"Text size","Normal":"Normal","Grande":"Large","Muy grande":"Very large","Enorme":"Huge","Colores":"Colours","Automático (según tu dispositivo)":"Automatic (follows your device)","Claro":"Light","Oscuro":"Dark","Alto contraste: fondo negro y letras amarillas":"High contrast: black background, yellow text","Alto contraste: fondo blanco y letras negras":"High contrast: white background, black text","Lectura y manejo":"Reading and use","Letra fácil de leer (útil con dislexia)":"Easy-to-read font (helpful with dyslexia)","Más espacio entre líneas, palabras y letras":"More space between lines, words and letters","Botones y campos más grandes":"Larger buttons and fields","Marcar mejor los enlaces y el elemento activo":"Highlight links and the active element more clearly","Cursor del ratón grande":"Large mouse cursor","Sin animaciones ni desplazamiento suave":"No animations or smooth scrolling","Escuchar la página":"Listen to the page","Parar la lectura":"Stop reading","Restablecer":"Reset","Esta web está pensada para cumplir las pautas WCAG 2.2 (nivel AA) y se puede usar solo con teclado o con lector de pantalla. Si encuentras alguna barrera, escríbenos a hola@clinicasonrisa.example y la corregimos.":"This website is designed to meet WCAG 2.2 (level AA) and can be used with just a keyboard or a screen reader. If you find any barrier, write to us at hola@clinicasonrisa.example and we will fix it.","Los fines de semana la clínica está cerrada. Elige de lunes a viernes.":"The clinic is closed at weekends. Choose Monday to Friday.","Elige un día para ver las horas libres.":"Choose a day to see the available times.","{0} horas":"{0}","{0} horas, no disponible":"{0}, not available","Ese día no quedan horas con este profesional. Prueba con otro día o profesional.":"No times left that day with this dentist. Try another day or another dentist.","Hay 1 hora libre el {0} con {1}.":"There is 1 available time on {0} with {1}.","Hay {0} horas libres el {1} con {2}.":"There are {0} available times on {1} with {2}.","Sin huecos por ahora":"No slots available right now","{0}, {1} con {2}":"{0}, {1} with {2}","Hueco elegido: {0}, {1} con {2}. Completa tus datos para confirmar la cita.":"Slot chosen: {0}, {1} with {2}. Fill in your details to confirm the appointment.","Todavía no has pedido ninguna cita.":"You have not booked any appointments yet.","{0} con {1}":"{0} with {1}","Cambiar":"Change","Anular":"Cancel","Cambiar la cita del {0} a las {1}":"Change the appointment on {0} at {1}","Anular la cita del {0} a las {1}":"Cancel the appointment on {0} at {1}","¿Anular la cita del {0} a las {1}?":"Cancel the appointment on {0} at {1}?","Cita anulada":"Appointment cancelled","Editando la cita. Cambia lo que necesites y pulsa Guardar el cambio.":"Editing the appointment. Change what you need and press Save the change.","Guardar el cambio":"Save the change","Cambio cancelado.":"Change cancelled.","Elige un día.":"Choose a day.","Los fines de semana la clínica está cerrada.":"The clinic is closed at weekends.","Escribe nombre y apellidos.":"Enter your first name and surname.","Escribe un teléfono de 9 cifras, por ejemplo 600 123 456.":"Enter a 9-digit phone number, for example 600 123 456.","Marca la casilla para poder guardar tus datos.":"Tick the box so we can save your details.","Esa hora acaba de ocuparse. Elige otra.":"That time has just been taken. Choose another.","Hay 1 error en el formulario.":"There is 1 error in the form.","Hay {0} errores en el formulario.":"There are {0} errors in the form.","Cita cambiada: {0} a las {1} con {2}.":"Appointment changed: {0} at {1} with {2}.","Cita confirmada: {0} a las {1} con {2}.":"Appointment confirmed: {0} at {1} with {2}.","Te enviaremos un mensaje de texto de recordatorio al {0}.":"We will send you a reminder text message to {0}.","Te llamaremos para recordártela al {0}.":"We will call {0} to remind you.","Escribe tu nombre.":"Enter your name.","Escribe un correo válido, por ejemplo nombre@correo.es.":"Enter a valid email, for example name@email.com.","Cuéntanos algo más (mínimo 10 caracteres).":"Tell us a bit more (at least 10 characters).","Mensaje recibido. Te respondemos en un día laborable.":"Message received. We will reply within one working day.","Has aceptado todas las cookies":"You have accepted all cookies","Solo cookies técnicas":"Technical cookies only","Ajustes restablecidos":"Settings reset","hours":"<b>Opening hours:</b> Monday to Friday, 9:00 to 20:00","consent":"I have read the <button type=\"button\" class=\"lnk\" data-legal>privacy policy</button> and agree to my data being used to manage the appointment.","addr":"12 Example Street, ground floor, Madrid<br>Phone: <a href=\"tel:+34910000000\">910 000 000</a><br>Email: <a href=\"mailto:hola@clinicasonrisa.example\">hola@clinicasonrisa.example</a>","lg1":"<b>Owner:</b> Clínica Dental Sonrisa S.L. (fictional example data). Tax ID B-00000000. 12 Example Street, Madrid. Contact: hola@clinicasonrisa.example (LSSI, art. 10).","lg2":"<b>Data we collect:</b> name, phone number and appointment time, to manage your booking and send you a generic reminder. We do not ask for health data on the website or in the booking app.","lg3":"<b>Your rights:</b> you can access, correct, delete or object to the use of your data by writing to the contact email (GDPR and LOPDGDD). Medical records are kept for at least five years after discharge (Law 41/2002).","lg4":"<b>Cookies:</b> technical only by default. We store your choice in your browser."},"zh":{"Saltar al contenido":"跳到主要内容","Aviso de cookies":"Cookie 提示","Usamos solo cookies técnicas para que la web funcione. Las de análisis y marketing no se activan sin tu permiso.":"我们只使用技术性 Cookie 来保证网站正常运行。未经你的许可，不会启用分析和营销类 Cookie。","Aceptar todas":"全部接受","Solo técnicas":"仅技术性","Clínica Dental Sonrisa":"微笑牙科诊所","Principal":"主导航","Menú":"菜单","Servicios":"服务","Equipo":"团队","Pedir cita":"预约","Contacto":"联系我们","Accesibilidad":"无障碍","Cuidamos tu sonrisa sin prisas ni esperas":"从容呵护你的笑容，无需匆忙，无需久等","Tres odontólogos, seis gabinetes y sala de imagen propia. Pide, cambia o anula tu cita en menos de un minuto, desde el móvil.":"三位牙医、六间诊室，还有自己的影像室。用手机一分钟内即可预约、改期或取消。","Ver servicios":"查看服务","Primer hueco libre":"最早可预约时间","Reservar este hueco":"预约这个时间","Qué hacemos en la clínica":"我们诊所的服务","Revisión y limpieza":"检查与洁牙","Chequeo completo y limpieza profesional. Recomendamos una revisión cada seis meses.":"全面检查和专业洁牙。建议每六个月复查一次。","Empastes y endodoncia":"补牙与根管治疗","Tratamos caries y dolor dental con anestesia local y técnicas poco invasivas.":"采用局部麻醉和微创技术治疗龋齿和牙痛。","Ortodoncia":"正畸","Brackets y alineadores transparentes, con seguimiento mensual.":"提供托槽矫正和隐形矫治器，每月复诊跟踪。","Prótesis y coronas":"修复与牙冠","Escaneo intraoral digital y trabajo con laboratorios de prótesis de confianza.":"数字化口内扫描，并与值得信赖的义齿加工所合作。","Radiografía y modelado 3D":"X光与3D建模","Sala de imagen en la propia clínica, sin desplazamientos.":"诊所内设影像室，无需另跑一趟。","Odontología infantil":"儿童牙科","Primeras visitas tranquilas, pensadas para que los peques pierdan el miedo.":"第一次就诊轻松自在，帮助孩子消除恐惧。","El equipo":"我们的团队","Dra. Laura Pérez":"劳拉·佩雷斯医生","Dr. Carlos Ruiz":"卡洛斯·鲁伊斯医生","Dra. Marta Sanz":"玛尔塔·桑斯医生","Odontología general y estética":"全科与美容牙科","Endodoncia y prótesis":"牙髓病与修复","Pide tu cita":"预约就诊","Elige tratamiento, profesional, día y hora. Te pedimos solo lo necesario: nombre y teléfono. Todos los campos son obligatorios.":"请选择治疗项目、医生、日期和时间。我们只需要必要的信息：姓名和电话。所有字段均为必填。","Elige el tratamiento y el profesional.":"选择治疗项目和医生。","Elige el día.":"选择日期。","Elige una hora libre.":"选择一个可预约的时间。","Escribe tu nombre y tu teléfono y confirma.":"填写姓名和电话，然后确认。","Tratamiento":"治疗项目","Empaste o endodoncia":"补牙或根管治疗","Prótesis o corona":"修复或牙冠","Radiografía o escaneo 3D":"X光或3D扫描","Profesional":"医生","Día":"日期","Hora":"时间","Nombre y apellidos":"姓名","Teléfono móvil (9 cifras)":"手机号码（9位数字）","Cómo prefieres el recordatorio":"你希望如何收到提醒？","Mensaje de texto (SMS)":"短信","Llamada de teléfono":"电话","Confirmar cita":"确认预约","Cancelar el cambio":"取消修改","Tus citas en este dispositivo":"此设备上的预约","Lunes a viernes, de 9:00 a 20:00. Fines de semana cerrado. Para urgencias dentales fuera de horario, llama al 112.":"周一至周五，9:00–20:00。周末休息。营业时间之外如遇牙科急症，请拨打 112。","¿Te resulta difícil llamar por teléfono? Puedes pedir, cambiar o anular tu cita en esta web, o escribirnos por correo.":"打电话不方便？你可以在本网站预约、修改或取消，也可以给我们发邮件。","Enviar un mensaje a la clínica":"给诊所发送消息","Nombre":"姓名","Correo electrónico":"电子邮箱","Mensaje":"留言","Todos los campos son obligatorios. No escribas datos de salud en este formulario. Si tienes dudas clínicas, te las respondemos por teléfono o en consulta.":"所有字段均为必填。请不要在此表单中填写健康信息。如有临床问题，我们会通过电话或就诊时回答。","Enviar mensaje":"发送消息","Aviso legal y privacidad":"法律声明与隐私","Ajustes de accesibilidad":"无障碍设置","Configurar cookies":"Cookie 设置","Clínica Dental Sonrisa. Proyecto de clase de 2.º SMR (Aplicaciones Web). Todos los datos de la clínica son ficticios. Las citas y mensajes se guardan solo en tu navegador.":"微笑牙科诊所。SMR 二年级课程项目（Web 应用）。诊所的所有数据均为虚构。预约和留言仅保存在你的浏览器中。","Cerrar":"关闭","Elige cómo quieres ver y usar la web. Los cambios se aplican al momento y se guardan en este dispositivo.":"选择你希望如何查看和使用本网站。更改会立即生效，并保存在此设备上。","Tamaño del texto":"文字大小","Normal":"标准","Grande":"大","Muy grande":"特大","Enorme":"超大","Colores":"颜色","Automático (según tu dispositivo)":"自动（跟随设备）","Claro":"浅色","Oscuro":"深色","Alto contraste: fondo negro y letras amarillas":"高对比度：黑底黄字","Alto contraste: fondo blanco y letras negras":"高对比度：白底黑字","Lectura y manejo":"阅读与操作","Letra fácil de leer (útil con dislexia)":"易读字体（对阅读障碍有帮助）","Más espacio entre líneas, palabras y letras":"加大行距、词距和字距","Botones y campos más grandes":"更大的按钮和输入框","Marcar mejor los enlaces y el elemento activo":"更清楚地标出链接和当前焦点元素","Cursor del ratón grande":"大号鼠标指针","Sin animaciones ni desplazamiento suave":"关闭动画和平滑滚动","Escuchar la página":"朗读本页","Parar la lectura":"停止朗读","Restablecer":"恢复默认","Esta web está pensada para cumplir las pautas WCAG 2.2 (nivel AA) y se puede usar solo con teclado o con lector de pantalla. Si encuentras alguna barrera, escríbenos a hola@clinicasonrisa.example y la corregimos.":"本网站按 WCAG 2.2（AA 级）准则设计，可仅用键盘或读屏软件使用。如果你发现任何障碍，请发邮件至 hola@clinicasonrisa.example，我们会修复。","Los fines de semana la clínica está cerrada. Elige de lunes a viernes.":"周末诊所休息。请选择周一至周五。","Elige un día para ver las horas libres.":"请选择日期以查看可预约时间。","{0} horas":"{0}","{0} horas, no disponible":"{0}，不可预约","Ese día no quedan horas con este profesional. Prueba con otro día o profesional.":"当天这位医生已无可预约时间。请换一天或换一位医生。","Hay 1 hora libre el {0} con {1}.":"{0}，{1}有 1 个可预约时间。","Hay {0} horas libres el {1} con {2}.":"{1}，{2}有 {0} 个可预约时间。","Sin huecos por ahora":"暂无可预约时间","{0}, {1} con {2}":"{0} {1}，{2}","Hueco elegido: {0}, {1} con {2}. Completa tus datos para confirmar la cita.":"已选择时间：{0} {1}，{2}。请填写个人信息以确认预约。","Todavía no has pedido ninguna cita.":"你还没有预约。","{0} con {1}":"{0}，{1}","Cambiar":"修改","Anular":"取消","Cambiar la cita del {0} a las {1}":"修改 {0} {1} 的预约","Anular la cita del {0} a las {1}":"取消 {0} {1} 的预约","¿Anular la cita del {0} a las {1}?":"要取消 {0} {1} 的预约吗？","Cita anulada":"预约已取消","Editando la cita. Cambia lo que necesites y pulsa Guardar el cambio.":"正在修改预约。请更改所需内容，然后点击“保存修改”。","Guardar el cambio":"保存修改","Cambio cancelado.":"已取消修改。","Elige un día.":"请选择日期。","Los fines de semana la clínica está cerrada.":"周末诊所休息。","Escribe nombre y apellidos.":"请填写姓和名。","Escribe un teléfono de 9 cifras, por ejemplo 600 123 456.":"请填写9位数字的电话号码，例如 600 123 456。","Marca la casilla para poder guardar tus datos.":"请勾选此项，以便我们保存你的信息。","Esa hora acaba de ocuparse. Elige otra.":"该时间刚刚被预约。请选择其他时间。","Hay 1 error en el formulario.":"表单中有 1 处错误。","Hay {0} errores en el formulario.":"表单中有 {0} 处错误。","Cita cambiada: {0} a las {1} con {2}.":"预约已修改：{0} {1}，{2}。","Cita confirmada: {0} a las {1} con {2}.":"预约已确认：{0} {1}，{2}。","Te enviaremos un mensaje de texto de recordatorio al {0}.":"我们会向 {0} 发送提醒短信。","Te llamaremos para recordártela al {0}.":"我们会致电 {0} 提醒你。","Escribe tu nombre.":"请填写你的姓名。","Escribe un correo válido, por ejemplo nombre@correo.es.":"请填写有效的邮箱，例如 name@email.com。","Cuéntanos algo más (mínimo 10 caracteres).":"请再多写一些（至少10个字符）。","Mensaje recibido. Te respondemos en un día laborable.":"已收到你的留言。我们会在一个工作日内回复。","Has aceptado todas las cookies":"你已接受所有 Cookie","Solo cookies técnicas":"仅使用技术性 Cookie","Ajustes restablecidos":"设置已恢复默认","hours":"<b>营业时间：</b>周一至周五，9:00–20:00","consent":"我已阅读<button type=\"button\" class=\"lnk\" data-legal>隐私政策</button>，并同意使用我的数据来管理预约。","addr":"马德里 Example 街 12 号一层<br>电话：<a href=\"tel:+34910000000\">910 000 000</a><br>邮箱：<a href=\"mailto:hola@clinicasonrisa.example\">hola@clinicasonrisa.example</a>","lg1":"<b>经营者：</b>Clínica Dental Sonrisa S.L.（示例虚构数据）。税号 B-00000000。马德里 Example 街 12 号。联系方式：hola@clinicasonrisa.example（LSSI 第10条）。","lg2":"<b>我们收集的数据：</b>姓名、电话和预约时间，用于管理你的预约并向你发送通用提醒。我们不会在网站或预约应用中收集健康数据。","lg3":"<b>你的权利：</b>你可以通过联系邮箱查阅、更正、删除你的数据或提出异议（GDPR 和 LOPDGDD）。病历自治疗结束之日起至少保存五年（第41/2002号法律）。","lg4":"<b>Cookie：</b>默认仅使用技术性 Cookie。你的选择保存在你的浏览器中。"}};
+var LM={"es": "Idioma cambiado a español.", "en": "Language changed to English.", "zh": "语言已切换为中文。"},TITLE=document.title;
+Object.assign(D.en,{"Un día en la clínica": "A day at the clinic", "Vídeo animado hecho para esta web que muestra, paso a paso, lo que hacemos cuando vienes a la clínica.": "An animated video made for this website that shows, step by step, what we do when you come to the clinic.", "Vídeo animado: un día en la clínica": "Animated video: a day at the clinic", "Anterior": "Previous", "Siguiente": "Next", "Reproducir": "Play", "Pausa": "Pause", "Vídeo": "Video", "Descripción en texto del vídeo": "Text description of the video", "Animación ilustrativa creada para esta web. No es una grabación real de la clínica, cuyos datos son ficticios.": "Illustrative animation created for this website. It is not a real recording of the clinic, whose details are fictional.", "Escena {0} de {1}: {2}": "Scene {0} of {1}: {2}", "Recepción": "Reception", "Te recibimos, confirmamos tu cita y te explicamos qué vamos a hacer, sin prisas.": "We welcome you, confirm your appointment and explain what we are going to do, with no rush.", "Revisión": "Check-up", "El dentista explora tu boca con un espejo y una luz para detectar caries, sarro o encías inflamadas.": "The dentist examines your mouth with a mirror and a light to look for cavities, tartar or inflamed gums.", "Limpieza": "Cleaning", "Con ultrasonidos retiramos el sarro y la placa, y después pulimos los dientes.": "We remove tartar and plaque with ultrasound, then polish the teeth.", "Radiografía y 3D": "X-rays and 3D", "Si hace falta, hacemos radiografías y escaneos 3D en nuestra propia sala de imagen.": "If needed, we take X-rays and 3D scans in our own imaging room.", "Tratamiento": "Treatment", "Si hay una caries, la tratamos con anestesia local y la sellamos con un empaste.": "If there is a cavity, we treat it with local anaesthetic and seal it with a filling.", "Tu sonrisa": "Your smile", "Revisamos el resultado, hablamos de ortodoncia si la necesitas y te damos tu próxima cita.": "We check the result, talk about orthodontics if you need it and book your next appointment."});Object.assign(D.zh,{"Un día en la clínica": "诊所的一天", "Vídeo animado hecho para esta web que muestra, paso a paso, lo que hacemos cuando vienes a la clínica.": "为本网站制作的动画视频，逐步展示你来诊所时我们会做什么。", "Vídeo animado: un día en la clínica": "动画视频：诊所的一天", "Anterior": "上一个", "Siguiente": "下一个", "Reproducir": "播放", "Pausa": "暂停", "Vídeo": "视频", "Descripción en texto del vídeo": "视频文字说明", "Animación ilustrativa creada para esta web. No es una grabación real de la clínica, cuyos datos son ficticios.": "为本网站制作的示意动画。并非诊所的真实录像，诊所的所有数据均为虚构。", "Escena {0} de {1}: {2}": "第 {0} 幕，共 {1} 幕：{2}", "Recepción": "接待", "Te recibimos, confirmamos tu cita y te explicamos qué vamos a hacer, sin prisas.": "我们迎接你、确认预约，并从容地向你说明接下来要做什么。", "Revisión": "检查", "El dentista explora tu boca con un espejo y una luz para detectar caries, sarro o encías inflamadas.": "牙医用口镜和灯光检查你的口腔，查看是否有龋齿、牙结石或牙龈发炎。", "Limpieza": "洁牙", "Con ultrasonidos retiramos el sarro y la placa, y después pulimos los dientes.": "我们用超声波清除牙结石和牙菌斑，然后抛光牙齿。", "Radiografía y 3D": "X光与3D", "Si hace falta, hacemos radiografías y escaneos 3D en nuestra propia sala de imagen.": "如有需要，我们在自己的影像室里拍X光片和做3D扫描。", "Tratamiento": "治疗", "Si hay una caries, la tratamos con anestesia local y la sellamos con un empaste.": "如果有龋齿，我们会在局部麻醉下处理，并用补牙材料封闭。", "Tu sonrisa": "你的笑容", "Revisamos el resultado, hablamos de ortodoncia si la necesitas y te damos tu próxima cita.": "我们检查治疗效果，如需正畸会与你商量，并为你安排下次预约。"});
+Object.assign(D.en,{"Cuida tu sonrisa en casa": "Take care of your smile at home", "Vídeo animado hecho para esta web con cinco hábitos sencillos que cuidan tus dientes entre visita y visita.": "An animated video made for this website with five simple habits that look after your teeth between visits.", "Vídeo animado: cuida tu sonrisa en casa": "Animated video: take care of your smile at home", "Cepillado": "Brushing", "Cepíllate los dientes dos veces al día durante dos minutos, con movimientos suaves y sin apretar.": "Brush your teeth twice a day for two minutes, with gentle movements and without pressing hard.", "Hilo dental": "Flossing", "Pasa el hilo una vez al día entre los dientes para quitar la placa donde el cepillo no llega.": "Floss once a day between your teeth to remove plaque where the brush cannot reach.", "Enjuague": "Mouthwash", "Si quieres, termina con un enjuague con flúor, sin tragarlo, para reforzar el esmalte.": "If you like, finish with a fluoride mouthwash, without swallowing it, to strengthen the enamel.", "Menos azúcar": "Less sugar", "Reduce los dulces y los refrescos entre horas, y elige fruta y verdura crujiente.": "Cut down on sweets and fizzy drinks between meals, and choose fruit and crunchy vegetables.", "Ven a la clínica cada seis meses para una revisión y una limpieza profesional.": "Come to the clinic every six months for a check-up and a professional cleaning."});Object.assign(D.zh,{"Cuida tu sonrisa en casa": "在家守护你的笑容", "Vídeo animado hecho para esta web con cinco hábitos sencillos que cuidan tus dientes entre visita y visita.": "为本网站制作的动画视频，介绍五个简单的习惯，帮助你在两次就诊之间照顾好牙齿。", "Vídeo animado: cuida tu sonrisa en casa": "动画视频：在家守护你的笑容", "Cepillado": "刷牙", "Cepíllate los dientes dos veces al día durante dos minutos, con movimientos suaves y sin apretar.": "每天刷牙两次，每次两分钟，动作轻柔，不要用力。", "Hilo dental": "牙线", "Pasa el hilo una vez al día entre los dientes para quitar la placa donde el cepillo no llega.": "每天用一次牙线清理牙缝，去除牙刷够不到的牙菌斑。", "Enjuague": "漱口", "Si quieres, termina con un enjuague con flúor, sin tragarlo, para reforzar el esmalte.": "如果愿意，可以最后用含氟漱口水漱口，不要吞咽，以增强牙釉质。", "Menos azúcar": "少吃糖", "Reduce los dulces y los refrescos entre horas, y elige fruta y verdura crujiente.": "两餐之间少吃甜食、少喝汽水，多选脆爽的水果和蔬菜。", "Ven a la clínica cada seis meses para una revisión y una limpieza profesional.": "每六个月来诊所一次，做检查和专业洁牙。"});
+Object.assign(D.en,{"Activar la voz": "Turn on narration", "Quitar la voz": "Turn off narration"});Object.assign(D.zh,{"Activar la voz": "开启语音讲解", "Quitar la voz": "关闭语音讲解"});
+function T(s){var a=arguments,t=(lang!=="es"&&D[lang]&&D[lang][s])||s;return t.replace(/\{(\d)\}/g,function(m,i){return a[+i+1]})}
+function applyLang(){
+ document.documentElement.lang=HL[lang];document.title=T(TITLE);
+ [].forEach.call(document.querySelectorAll("[data-t]"),function(el){if(el._es===undefined)el._es=el.textContent.trim();el.textContent=T(el._es)});
+ [].forEach.call(document.querySelectorAll("[data-th]"),function(el){if(el._eh===undefined)el._eh=el.innerHTML;el.innerHTML=(lang!=="es"&&D[lang][el.dataset.th])||el._eh});
+ [].forEach.call(document.querySelectorAll("[data-ta]"),function(el){var a=el.dataset.ta;if(el._ea===undefined)el._ea=el.getAttribute(a);el.setAttribute(a,T(el._ea))})}
+function setSend(){$("#bSend").textContent=T(editId?"Guardar el cambio":"Confirmar cita")}
+function setLang(l){lang=l;store.set("cds_lang",l);applyLang();
+ ["#eFecha","#eHora","#eNom","#eTel","#eOk","#eMn","#eMe","#eMm"].forEach(function(i){setErr(i,"")});
+ $("#okCita").hidden=true;$("#okMsg").hidden=true;
+ var keep=sel;renderSlots();if(keep)[].forEach.call($("#slots").children,function(x){if(x.textContent===keep&&!x.disabled)x.click()});
+ pintaLista();setSend();ckPad();vidRefresh();say(LM[l])}
+var HORAS=[];for(var h=9;h<20;h++){HORAS.push(h+":00");HORAS.push(h+":30")}
+var DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+var MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+var citas=store.get("cds_citas",[]),sel=null,editId=null;
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function parse(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function fmt(s){var d=parse(s);if(lang==="es")return DIAS[d.getDay()]+" "+d.getDate()+" de "+MESES[d.getMonth()];return new Intl.DateTimeFormat(LOC[lang],{weekday:"long",day:"numeric",month:"long"}).format(d)}
+function finde(s){var g=parse(s).getDay();return g===0||g===6}
+function pseudo(doc,f,hora){var t=doc+f+hora,x=0;for(var i=0;i<t.length;i++)x=(x*31+t.charCodeAt(i))>>>0;return x%100<28}
+function taken(doc,f,hora){
+ if(pseudo(doc,f,hora))return true;
+ return citas.some(function(c){return c.id!==editId&&c.doc===doc&&c.fecha===f&&c.hora===hora})}
+function pasada(f,hora){var d=parse(f),p=hora.split(":");d.setHours(+p[0],+p[1]);return d<new Date()}
+function libre(doc,f,hora){return !finde(f)&&!pasada(f,hora)&&!taken(doc,f,hora)}
+var tt;function toast(t){var e=$("#toast");clearTimeout(tt);e.textContent=t;e.classList.add("show");tt=setTimeout(function(){e.classList.remove("show");e.textContent=""},6000)}
+function say(t){var s=$("#sr");s.textContent="";setTimeout(function(){s.textContent=t},60)}
+var EF={"#eFecha":"#fecha","#eNom":"#nom","#eTel":"#tel","#eOk":"#ok1","#eMn":"#mn","#eMe":"#me","#eMm":"#mm"};
+function setErr(id,t){$(id).textContent=t||"";if(EF[id])$(EF[id]).setAttribute("aria-invalid",t?"true":"false");return !t}
+function focusFirst(l){var n=0,first=null;l.forEach(function(p){if($(p[0]).textContent){n++;if(!first)first=p[1]}});if(first){(typeof first==="string"?$(first):first).focus();say(n===1?T("Hay 1 error en el formulario."):T("Hay {0} errores en el formulario.",n))}}
+
+var AD={fs:0,col:"",font:0,sp:0,big:0,foc:0,cur:0,mo:0},AP=store.get("cds_a11y",null),FS=[100,125,150,180];
+if(!AP){AP=JSON.parse(JSON.stringify(AD));
+ if(window.matchMedia&&matchMedia("(prefers-contrast: more)").matches)AP.col=matchMedia("(prefers-color-scheme: dark)").matches?"hcd":"hcl"}
+function aApply(){var r=document.documentElement,d=r.dataset;
+ r.style.fontSize=FS[AP.fs]+"%";d.fs=AP.fs;
+ if(AP.col)r.setAttribute("data-theme",AP.col);else r.removeAttribute("data-theme");
+ d.font=AP.font;d.sp=AP.sp;d.big=AP.big;d.foc=AP.foc;d.cur=AP.cur;d.mo=AP.mo}
+function aSync(){$("#oFs").value=AP.fs;$("#oCol").value=AP.col;
+ [["#oFont","font"],["#oSp","sp"],["#oBig","big"],["#oFoc","foc"],["#oCur","cur"],["#oMo","mo"]].forEach(function(p){$(p[0]).checked=!!AP[p[1]]})}
+function aRead(){AP.fs=+$("#oFs").value;AP.col=$("#oCol").value;
+ [["#oFont","font"],["#oSp","sp"],["#oBig","big"],["#oFoc","foc"],["#oCur","cur"],["#oMo","mo"]].forEach(function(p){AP[p[1]]=$(p[0]).checked?1:0});
+ store.set("cds_a11y",AP);aApply();if(typeof ckPad==="function")ckPad()}
+aApply();aSync();
+var ad=$("#a11y");
+function aOpen(){aSync();if(ad.showModal)ad.showModal();else ad.setAttribute("open","");$("#a11yT").focus()}
+$("#a11yBtn").onclick=aOpen;$("#a11yOpen2").onclick=aOpen;
+$("#oClose").onclick=function(){ad.close?ad.close():ad.removeAttribute("open")};
+$("#oReset").onclick=function(){AP=JSON.parse(JSON.stringify(AD));store.set("cds_a11y",AP);aSync();aApply();if(typeof ckPad==="function")ckPad();toast(T("Ajustes restablecidos"))};
+["#oFs","#oCol","#oFont","#oSp","#oBig","#oFoc","#oCur","#oMo"].forEach(function(s){$(s).addEventListener("change",aRead)});
+var syn=window.speechSynthesis;
+if(!syn||!window.SpeechSynthesisUtterance){$("#oSpeak").hidden=true;$("#oStop").hidden=true}
+$("#oSpeak").onclick=function(){syn.cancel();
+ [].forEach.call(document.querySelectorAll("#main h1,#main h2,#main h3,#main p,#main address,#main .hours,#main li"),function(el){
+  if(el.closest("#slots")||el.closest("form")||!el.offsetParent)return;
+  var t=el.innerText.replace(/\s+/g," ").trim();if(!t)return;
+  var u=new SpeechSynthesisUtterance(t);u.lang=LOC[lang];u.rate=.95;syn.speak(u)})};
+$("#oStop").onclick=function(){syn.cancel()};
+window.addEventListener("pagehide",function(){if(syn)syn.cancel()});
+var fecha=$("#fecha"),hoy=iso(new Date());fecha.min=hoy;
+var mx=new Date();mx.setMonth(mx.getMonth()+3);fecha.max=iso(mx);
+
+function renderSlots(ann){
+ var box=$("#slots");box.innerHTML="";sel=null;setErr("#eHora");
+ var f=fecha.value,doc=$("#doc").value;
+ if(!f){setErr("#eFecha");box.innerHTML='<span class="empty">'+T("Elige un día para ver las horas libres.")+'</span>';return}
+ if(finde(f)){setErr("#eFecha",T("Los fines de semana la clínica está cerrada. Elige de lunes a viernes."));return}
+ setErr("#eFecha");
+ var n=0;
+ HORAS.forEach(function(hr){
+  var b=document.createElement("button");b.type="button";b.className="slot";b.textContent=hr;b.setAttribute("aria-pressed","false");
+  var ok=libre(doc,f,hr);b.disabled=!ok;if(ok)n++;b.setAttribute("aria-label",T(ok?"{0} horas":"{0} horas, no disponible",hr));
+  b.onclick=function(){sel=hr;[].forEach.call(box.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});setErr("#eHora")};
+  box.appendChild(b)});
+ if(!n)setErr("#eHora",T("Ese día no quedan horas con este profesional. Prueba con otro día o profesional."));else if(ann)say(n===1?T("Hay 1 hora libre el {0} con {1}.",fmt(f),T(doc)):T("Hay {0} horas libres el {1} con {2}.",n,fmt(f),T(doc)));
+}
+fecha.addEventListener("change",function(){renderSlots(true)});$("#doc").addEventListener("change",function(){renderSlots(true)});
+
+function pintaLista(){
+ var l=$("#lista");l.removeAttribute("role");
+ var ord=citas.slice().sort(function(a,b){return (a.fecha+a.hora.padStart(5,"0")).localeCompare(b.fecha+b.hora.padStart(5,"0"))});
+ if(!ord.length){l.innerHTML='<p class="empty">'+T("Todavía no has pedido ninguna cita.")+'</p>';return}
+ l.innerHTML="";l.setAttribute("role","list");
+ ord.forEach(function(c){
+  var d=document.createElement("div");d.className="cita";d.setAttribute("role","listitem");
+  var b=document.createElement("b");b.textContent=fmt(c.fecha)+", "+c.hora;
+  var s=document.createElement("span");s.textContent=T("{0} con {1}",T(c.svc),T(c.doc));
+  var a=document.createElement("div");a.className="acts";
+  var e=document.createElement("button");e.className="btn sm alt";e.type="button";e.textContent=T("Cambiar");e.setAttribute("aria-label",T("Cambiar la cita del {0} a las {1}",fmt(c.fecha),c.hora));e.onclick=function(){editar(c)};
+  var x=document.createElement("button");x.className="btn sm alt";x.type="button";x.textContent=T("Anular");x.setAttribute("aria-label",T("Anular la cita del {0} a las {1}",fmt(c.fecha),c.hora));x.onclick=function(){
+   if(confirm(T("¿Anular la cita del {0} a las {1}?",fmt(c.fecha),c.hora))){citas=citas.filter(function(y){return y.id!==c.id});store.set("cds_citas",citas);pintaLista();renderSlots();$("#hLista").focus();toast(T("Cita anulada"))}};
+  a.appendChild(e);a.appendChild(x);d.appendChild(b);d.appendChild(s);d.appendChild(a);l.appendChild(d)})}
+
+function editar(c){
+ editId=c.id;$("#svc").value=c.svc;$("#doc").value=c.doc;fecha.value=c.fecha;$("#nom").value=c.nombre;$("#tel").value=c.tel;$("#aviso").value=c.aviso||"sms";$("#ok1").checked=true;
+ renderSlots();[].forEach.call($("#slots").children,function(x){if(x.textContent===c.hora&&!x.disabled)x.click()});
+ setSend();$("#bCancelEdit").hidden=false;$("#okCita").hidden=true;$("#svc").focus();say(T("Editando la cita. Cambia lo que necesites y pulsa Guardar el cambio."))}
+$("#bCancelEdit").onclick=function(){reset();$("#svc").focus();say(T("Cambio cancelado."))};
+function reset(){editId=null;$("#fCita").reset();setSend();$("#bCancelEdit").hidden=true;fecha.min=hoy;renderSlots()}
+
+$("#fCita").addEventListener("submit",function(ev){
+ ev.preventDefault();$("#okCita").hidden=true;
+ var f=fecha.value,doc=$("#doc").value,nom=$("#nom").value.trim(),tel=$("#tel").value.replace(/[\s.-]/g,"");
+ var v=true;
+ v=setErr("#eFecha",!f?T("Elige un día."):finde(f)?T("Los fines de semana la clínica está cerrada."):"")&&v;
+ v=setErr("#eHora",!sel?T("Elige una hora libre."):"")&&v;
+ v=setErr("#eNom",nom.length<3||nom.indexOf(" ")<0?T("Escribe nombre y apellidos."):"")&&v;
+ v=setErr("#eTel",!/^[6-9]\d{8}$/.test(tel)?T("Escribe un teléfono de 9 cifras, por ejemplo 600 123 456."):"")&&v;
+ v=setErr("#eOk",!$("#ok1").checked?T("Marca la casilla para poder guardar tus datos."):"")&&v;
+ if(!v){focusFirst([["#eFecha","#fecha"],["#eHora",document.querySelector("#slots .slot:not(:disabled)")||fecha],["#eNom","#nom"],["#eTel","#tel"],["#eOk","#ok1"]]);return}
+ if(!libre(doc,f,sel)){setErr("#eHora",T("Esa hora acaba de ocuparse. Elige otra."));renderSlots();return}
+ var c={id:editId||("c"+Date.now()),svc:$("#svc").value,doc:doc,fecha:f,hora:sel,nombre:nom,tel:tel,aviso:$("#aviso").value};
+ citas=citas.filter(function(y){return y.id!==c.id});citas.push(c);store.set("cds_citas",citas);
+ var msg=T(editId?"Cita cambiada: {0} a las {1} con {2}.":"Cita confirmada: {0} a las {1} con {2}.",fmt(f),sel,T(doc))+" "+($("#aviso").value==="sms"?T("Te enviaremos un mensaje de texto de recordatorio al {0}.",tel):T("Te llamaremos para recordártela al {0}.",tel));
+ reset();pintaLista();var o=$("#okCita");o.textContent=msg;o.hidden=false;o.focus()});
+
+$("#fMsg").addEventListener("submit",function(ev){
+ ev.preventDefault();$("#okMsg").hidden=true;var n=$("#mn").value.trim(),e=$("#me").value.trim(),m=$("#mm").value.trim(),v=true;
+ v=setErr("#eMn",n.length<2?T("Escribe tu nombre."):"")&&v;
+ v=setErr("#eMe",!/^[^\s@]+@[^\s@]+\.[^\s@]{2}$/.test(e)?T("Escribe un correo válido, por ejemplo nombre@correo.es."):"")&&v;
+ v=setErr("#eMm",m.length<10?T("Cuéntanos algo más (mínimo 10 caracteres)."):"")&&v;
+ if(!v){focusFirst([["#eMn","#mn"],["#eMe","#me"],["#eMm","#mm"]]);return}
+ var l=store.get("cds_msgs",[]);l.push({n:n,e:e,m:m,t:new Date().toISOString()});store.set("cds_msgs",l);
+ this.reset();var o=$("#okMsg");o.textContent=T("Mensaje recibido. Te respondemos en un día laborable.");o.hidden=false;o.focus()});
+
+var menu=$("#menu"),bg=$("#burger");
+bg.onclick=function(){var o=menu.classList.toggle("open");bg.setAttribute("aria-expanded",o)};
+menu.addEventListener("click",function(e){if(e.target.tagName==="A"){menu.classList.remove("open");bg.setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&menu.classList.contains("open")){menu.classList.remove("open");bg.setAttribute("aria-expanded","false");bg.focus()}});
+
+var ck=$("#ck"),ckFrom=null;
+function ckPad(){document.body.style.paddingBottom=ck.hidden?"":(ck.offsetHeight+24)+"px"}
+function ckSet(s){ck.hidden=!s;ckPad()}
+ckSet(!store.get("cds_ck",null));window.addEventListener("resize",ckPad);
+ck.addEventListener("click",function(e){var v=e.target.getAttribute("data-ck");if(v){store.set("cds_ck",v);ckSet(false);toast(v==="all"?T("Has aceptado todas las cookies"):T("Solo cookies técnicas"));if(ckFrom){ckFrom.focus();ckFrom=null}}});
+$("#ckOpen").onclick=function(){ckFrom=this;ckSet(true);ck.querySelector("button").focus()};
+var lg=$("#legal");
+document.addEventListener("click",function(e){if(e.target.hasAttribute&&e.target.hasAttribute("data-legal")){e.preventDefault();if(lg.showModal)lg.showModal();else lg.setAttribute("open","");$("#legalT").focus()}});
+$("#legalClose").onclick=function(){lg.close?lg.close():lg.removeAttribute("open")};
+
+var VS=[["Cepillado", "Cepíllate los dientes dos veces al día durante dos minutos, con movimientos suaves y sin apretar."], ["Hilo dental", "Pasa el hilo una vez al día entre los dientes para quitar la placa donde el cepillo no llega."], ["Enjuague", "Si quieres, termina con un enjuague con flúor, sin tragarlo, para reforzar el esmalte."], ["Menos azúcar", "Reduce los dulces y los refrescos entre horas, y elige fruta y verdura crujiente."], ["Revisión", "Ven a la clínica cada seis meses para una revisión y una limpieza profesional."]],VD=7000,vi=0,vp=false,vstart=0,ve=0,vraf=0,vvoice=false,vspk=false,vu=null;
+function vBar(e){$("#vbar").style.width=((vi*VD+(e||0))/(VS.length*VD)*100)+"%"}
+function vShow(q){[].forEach.call(document.querySelectorAll("#vsvg .sc"),function(g,k){g.classList.toggle("on",k===vi)});vText();vBar(ve);if(!q)vSpeak()}
+function vText(){var s=VS[vi];$("#vcap").textContent=T(s[1]);$("#vlbl").textContent=T("Escena {0} de {1}: {2}",vi+1,VS.length,T(s[0]));$("#vplay").textContent=vp?T("Pausa"):T("Reproducir");$("#vvoice").textContent=T(vvoice?"Quitar la voz":"Activar la voz")}
+function vidRefresh(){vText();if(vvoice)vSpeak();var o=$("#vtr");o.innerHTML="";VS.forEach(function(s){var li=document.createElement("li");li.textContent=T(s[0])+": "+T(s[1]);o.appendChild(li)})}
+function vStop(){if(syn)syn.cancel();vspk=false;vu=null}
+function vSpeak(){if(!vvoice||!syn)return;syn.cancel();var u=new SpeechSynthesisUtterance(T(VS[vi][1]));u.lang=LOC[lang];u.rate=.95;vu=u;vspk=true;u.onend=u.onerror=function(){if(vu===u)vspk=false};syn.speak(u)}
+function vTick(now){if(!vp)return;var e=now-vstart;
+ if(e>=VD&&e<VD+12000&&vvoice&&vspk){vBar(VD);vraf=requestAnimationFrame(vTick);return}
+ if(e>=VD){if(vi<VS.length-1){vi++;vstart=now;e=0;vShow()}else{vp=false;vi=0;ve=0;$("#vsvg").classList.remove("vpaused");vShow(1);return}}
+ ve=e;vBar(e);vraf=requestAnimationFrame(vTick)}
+function vPlay(){vp=true;vstart=performance.now()-ve;$("#vsvg").classList.remove("vpaused");vText();vSpeak();vraf=requestAnimationFrame(vTick)}
+function vPause(){vStop();vp=false;cancelAnimationFrame(vraf);$("#vsvg").classList.add("vpaused");vText()}
+function vGo(n){vi=(n+VS.length)%VS.length;ve=0;vstart=performance.now();$("#vsvg").classList.remove("vpaused");vShow()}
+if(!syn||!window.SpeechSynthesisUtterance)$("#vvoice").hidden=true;
+$("#vvoice").onclick=function(){vvoice=!vvoice;if(vvoice)vSpeak();else vStop();vText()};
+$("#vplay").onclick=function(){vp?vPause():vPlay()};
+$("#vprev").onclick=function(){vGo(vi-1)};$("#vnext").onclick=function(){vGo(vi+1)};
+$("#lang").value=lang;$("#lang").addEventListener("change",function(){setLang(this.value)});
+applyLang();vidRefresh();setSend();ckPad();renderSlots();pintaLista();
+})();
+</script>
+</body>
+</html>
